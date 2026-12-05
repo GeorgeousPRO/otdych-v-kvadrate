@@ -75,6 +75,7 @@
         <div class="hero-actions">
           <a class="button button-accent hero-book" href="#booking">Проверить свободные даты <svg><use href="#i-arrow"/></svg></a>
           <a class="hero-text-link" href="#house">Смотреть дом <span>↓</span></a>
+          <a class="hero-text-link hero-price-link" href="#price">Смотреть цены <span aria-hidden="true">↓</span></a>
         </div>
         <p class="hero-price"><span>от</span> <strong>230 BYN</strong> <span>/ сутки</span></p>
       </div>
@@ -87,7 +88,7 @@
 
     <section class="booking-strip" id="booking" aria-label="Запрос на бронирование">
       <form class="booking-form container" id="bookingForm">
-        <div class="booking-intro"><span>Ваши даты</span><strong>Проверить доступность</strong></div>
+        <div class="booking-intro"><span>Ваши даты</span><strong>Запрос на бронирование</strong></div>
         <label><span>Заезд</span><input type="date" id="checkin" name="checkin" required></label>
         <label><span>Отъезд</span><input type="date" id="checkout" name="checkout" required></label>
         <div class="guest-selector">
@@ -97,14 +98,14 @@
             <label><span class="visually-hidden">Количество детей</span><select id="children" name="children" aria-label="Количество детей"><option value="0" selected>0 детей</option><option value="1">1 ребёнок</option><option value="2">2 ребёнка</option><option value="3">3 ребёнка</option><option value="4">4 ребёнка</option><option value="5">5 детей</option><option value="6">6 детей</option><option value="7">7 детей</option></select></label>
           </div>
         </div>
-        <button class="button button-accent" type="submit">Проверить даты и стоимость <svg><use href="#i-arrow"/></svg></button>
+        <button class="button button-accent" type="submit">Уточнить даты и цену <svg><use href="#i-arrow"/></svg></button>
         <div class="children-ages" id="childrenAges" hidden>
           <span class="children-ages-title">Возраст каждого ребёнка</span>
           <div class="children-ages-fields" id="childrenAgesFields"></div>
           <p class="guest-error" id="guestError" role="alert"></p>
         </div>
         <p class="date-error" id="dateError" role="alert"></p>
-        <p class="form-note">Всего до 8 гостей. Без предоплаты — сначала подтвердим даты и стоимость.</p>
+        <p class="form-note">Подготовим сообщение с датами и числом гостей. Владелец подтвердит наличие и стоимость.</p>
       </form>
     </section>
 
@@ -168,8 +169,19 @@
 
     <section class="price section" id="price">
       <div class="container price-grid">
-        <div class="price-heading"><p class="eyebrow light">Простые условия</p><h2>Отдых складывается<br>из правильных деталей</h2><p>Точную стоимость на ваши даты подтвердит владелец.</p></div>
-        <div class="price-main"><span>Аренда дома</span><div><small>от</small><strong>230</strong><span>BYN<br>/ сутки</span></div><span class="discount-badge">−15% от 2 суток</span><p>В будние дни. В выходные и праздники стоимость договорная.</p></div>
+        <div class="price-heading"><p class="eyebrow light">Простые условия</p><h2>Цены на дом и услуги</h2><p>Точную стоимость на ваши даты подтвердит владелец.</p></div>
+        <div class="price-main"><span>Аренда дома</span><div><small>от</small><strong>230</strong><span>BYN<br>/ сутки</span></div><span class="discount-badge">−15% от 2 суток</span><p>Понедельник–четверг — от 230 BYN, пятница–воскресенье — от 280 BYN. В праздники стоимость договорная.</p></div>
+        <div class="example-prices">
+          <table>
+            <caption>Примеры за одни сутки, BYN</caption>
+            <thead><tr><th scope="col">Что входит</th><th scope="col">Пн–чт</th><th scope="col">Пт–вс</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Дом</th><td>от 230</td><td>от 280</td></tr>
+              <tr><th scope="row">Дом + баня или купель</th><td>от 380</td><td>от 430</td></tr>
+              <tr><th scope="row">Дом + баня и купель</th><td>от 480</td><td>от 530</td></tr>
+            </tbody>
+          </table>
+        </div>
         <div class="price-extra"><div><span>Баня</span><strong>150 BYN</strong></div><div><span>Купель</span><strong>150 BYN</strong></div><div><span>Баня + купель</span><strong>250 BYN</strong></div><p class="price-included">Без ограничения по времени. Халаты и аксессуары для бани и купели включены.</p></div>
         <div class="discounts"><p><strong>Выгоднее остаться дольше</strong>Скидка 15% при бронировании от 2 дней. Именинникам — отдельная скидка.</p><a class="button button-accent" href="#booking">Выбрать даты <svg><use href="#i-arrow"/></svg></a></div>
       </div>

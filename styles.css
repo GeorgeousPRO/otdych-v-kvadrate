@@ -104,3 +104,52 @@ dialog{border:0;color:var(--text);margin:auto}dialog::backdrop{background:oklch(
 .flatpickr-day.selected,.flatpickr-day.selected:hover{border-color:var(--accent);background:var(--accent);color:var(--primitive-ink)}
 .flatpickr-day.flatpickr-disabled,.flatpickr-day.flatpickr-disabled:hover,.flatpickr-day.prevMonthDay.flatpickr-disabled,.flatpickr-day.nextMonthDay.flatpickr-disabled{color:oklch(0.55 0.02 145/.38);background:transparent;cursor:not-allowed;text-decoration:line-through}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hero-slide{transform:none!important}.wide-story>img{transform:none!important}}
+
+.hero-actions .hero-price-link {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.example-prices {
+  padding: 19px 20px;
+  border: 1px solid oklch(1 0 0 / .29);
+  border-radius: 8px;
+  background: oklch(1 0 0 / .08);
+}
+
+.example-prices table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.example-prices caption {
+  margin-bottom: 10px;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.example-prices th,
+.example-prices td {
+  padding: 9px 4px;
+  text-align: left;
+  border-bottom: 1px solid oklch(1 0 0 / .19);
+}
+
+.example-prices th:not(:first-child),
+.example-prices td {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.example-prices td {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .hero-actions { column-gap: 24px; }
+  .hero-actions .hero-text-link { gap: 7px; }
+}
