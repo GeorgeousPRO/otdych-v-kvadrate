@@ -71,6 +71,7 @@ dialog{border:0;color:var(--text);margin:auto}dialog::backdrop{background:oklch(
   .booking-form .button{font-size:12px;padding-inline:14px}
 }
 @media(max-width:760px){
+  .hero h1{font-size:clamp(34px,10vw,62px);text-wrap:balance}
   .hero-actions{align-items:flex-start;gap:18px;margin-top:26px}
   .hero-actions .hero-book{width:100%;min-height:56px;padding-inline:20px;font-size:14px}
   .hero-actions .hero-text-link{font-size:14px}
