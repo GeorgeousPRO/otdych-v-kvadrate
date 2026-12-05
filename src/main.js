@@ -326,8 +326,26 @@ bookingForm.addEventListener('submit', event => {
   $('#modalSummary').textContent = `${datesSummary}\n${guestSummary}${extrasLine}`;
   const ageLine = ages.length ? `\nВозраст детей: ${ages.join(', ')}` : '';
   const message = `Здравствуйте! Хочу уточнить доступность дома «Отдых в квадрате».\nЗаезд: ${formatDate(checkin.value)}\nОтъезд: ${formatDate(checkout.value)}\nГости: ${adultsText}, ${childrenText}${ageLine}${extrasLine}\n\nПодскажите, пожалуйста, свободны ли эти даты и какая будет стоимость?`;
-  $('#whatsappLink').href = `https://wa.me/375295485248?text=${encodeURIComponent(message)}`;
+  const encodedMessage = encodeURIComponent(message);
+  $('#whatsappLink').href = `https://wa.me/375295485248?text=${encodedMessage}`;
+  $('#bookingTelegramLink').href = `https://t.me/MaryiaKv?text=${encodedMessage}`;
+  $('#bookingMessage').value = message;
+  $('#bookingMessage').hidden = true;
+  $('#bookingCopyStatus').textContent = '';
   bookingModal.showModal();
+});
+$('#copyBookingMessage').addEventListener('click', async () => {
+  const messageField = $('#bookingMessage');
+  const status = $('#bookingCopyStatus');
+  try {
+    await navigator.clipboard.writeText(messageField.value);
+    status.textContent = 'Заявка скопирована. Вставьте её в чат.';
+  } catch {
+    messageField.hidden = false;
+    messageField.focus();
+    messageField.select();
+    status.textContent = 'Скопируйте выделенный текст и вставьте его в чат.';
+  }
 });
 $('.modal-close').addEventListener('click', () => bookingModal.close());
 bookingModal.addEventListener('click', event => {

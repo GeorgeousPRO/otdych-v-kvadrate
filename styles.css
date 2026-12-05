@@ -192,3 +192,20 @@ dialog{border:0;color:var(--text);margin:auto}dialog::backdrop{background:oklch(
     flex: none;
   }
 }
+
+#copyBookingMessage {
+  width: 100%;
+}
+
+#bookingCopyStatus:not(:empty) {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+#bookingMessage {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  font: inherit;
+  resize: vertical;
+}

@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Prata&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./vendor/flatpickr.min.css">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=7">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"GuestHouse","name":"Отдых в квадрате","url":"https://georgeouspro.github.io/otdych-v-kvadrate/","description":"Аренда гостевого дома в Прокшеничах, в 12 км от Могилёва. Двухэтажный дом до 8 гостей с баней, купелью и зоной барбекю.","telephone":"+375295485248","address":{"@type":"PostalAddress","addressLocality":"Прокшеничи","addressRegion":"Могилёвская область","streetAddress":"ул. Центральная, 5А","addressCountry":"BY"},"geo":{"@type":"GeoCoordinates","latitude":53.941320,"longitude":30.132603},"image":["https://georgeouspro.github.io/otdych-v-kvadrate/assets/house-summer.webp","https://georgeouspro.github.io/otdych-v-kvadrate/assets/living-sofa.webp","https://georgeouspro.github.io/otdych-v-kvadrate/assets/hot-tub.webp"],"occupancy":{"@type":"QuantitativeValue","maxValue":8},"petsAllowed":true,"priceRange":"от 230 BYN за сутки","checkinTime":"15:00","checkoutTime":"12:00","amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Баня","value":true},{"@type":"LocationFeatureSpecification","name":"Подогреваемая купель","value":true},{"@type":"LocationFeatureSpecification","name":"Wi-Fi","value":true},{"@type":"LocationFeatureSpecification","name":"Кухня","value":true},{"@type":"LocationFeatureSpecification","name":"Барбекю","value":true}],"sameAs":["https://www.instagram.com/otdych_v_kvadrate/","https://yandex.com/maps/org/rest_squared/139732959574/"]}</script>
 </head>
 <body id="top">
@@ -237,12 +237,16 @@
 
   <dialog class="booking-modal" id="bookingModal" aria-labelledby="modalTitle">
     <button class="modal-close" type="button" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
-    <p class="eyebrow">Почти готово</p><h2 id="modalTitle">Отправить запрос<br>владельцу</h2><p class="modal-summary" id="modalSummary"></p><p>Мы подготовили сообщение с датами и составом гостей. Отправьте его в WhatsApp или напишите владельцу напрямую в другом мессенджере.</p><a class="button button-dark modal-whatsapp" id="whatsappLink" href="https://wa.me/375295485248" target="_blank" rel="noopener">Открыть WhatsApp <svg><use href="#i-arrow"/></svg></a><div class="modal-alternatives"><a class="button messenger-button" href="https://t.me/MaryiaKv" target="_blank" rel="noopener">Telegram</a><a class="button messenger-button" href="viber://chat?number=%2B375295485248">Viber</a></div><a class="modal-phone" href="tel:+375295485248">Или позвонить: +375 29 548-52-48</a>
+    <p class="eyebrow">Почти готово</p><h2 id="modalTitle">Отправить запрос<br>владельцу</h2><p class="modal-summary" id="modalSummary"></p><p>Откройте готовый черновик в WhatsApp или Telegram. Для Viber скопируйте текст заявки и вставьте его в чат.</p><a class="button button-dark modal-whatsapp" id="whatsappLink" href="https://wa.me/375295485248" target="_blank" rel="noopener">Открыть WhatsApp <svg><use href="#i-arrow"/></svg></a><div class="modal-alternatives"><a class="button messenger-button" id="bookingTelegramLink" href="https://t.me/MaryiaKv" target="_blank" rel="noopener">Telegram</a><a class="button messenger-button" href="viber://chat?number=%2B375295485248">Viber</a></div>
+    <button class="button messenger-button" id="copyBookingMessage" type="button">Скопировать заявку</button>
+    <p id="bookingCopyStatus" role="status"></p>
+    <textarea id="bookingMessage" aria-label="Текст заявки" rows="5" readonly hidden></textarea>
+    <a class="modal-phone" href="tel:+375295485248">Или позвонить: +375 29 548-52-48</a>
   </dialog>
 
   <dialog class="lightbox" id="lightbox" aria-label="Просмотр фотографии"><button class="lightbox-close" type="button" aria-label="Закрыть галерею"><svg><use href="#i-close"/></svg></button><button class="lightbox-prev" type="button" aria-label="Предыдущее фото"><svg><use href="#i-chevron"/></svg></button><img id="lightboxImage" src="./assets/house-summer.webp" alt=""><button class="lightbox-next" type="button" aria-label="Следующее фото"><svg><use href="#i-chevron"/></svg></button><p id="lightboxCaption"></p></dialog>
   <script src="./vendor/flatpickr.min.js"></script>
   <script src="./vendor/flatpickr-ru.js"></script>
-  <script type="module" src="./src/main.js?v=6"></script>
+  <script type="module" src="./src/main.js?v=7"></script>
 </body>
 </html>
