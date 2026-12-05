@@ -321,9 +321,11 @@ bookingForm.addEventListener('submit', event => {
   const childrenText = childrenCount ? `${childrenCount} ${plural(childrenCount, ['ребёнок', 'ребёнка', 'детей'])}` : 'без детей';
   const guestSummary = `${adultsText}, ${childrenText}${ages.length ? ` (${ages.join(', ')})` : ''}`;
   const datesSummary = `${formatDate(checkin.value)} — ${formatDate(checkout.value)}`;
-  $('#modalSummary').textContent = `${datesSummary}\n${guestSummary}`;
+  const extras = $('#bookingExtras').value;
+  const extrasLine = extras ? `\nДополнительно: ${extras}` : '';
+  $('#modalSummary').textContent = `${datesSummary}\n${guestSummary}${extrasLine}`;
   const ageLine = ages.length ? `\nВозраст детей: ${ages.join(', ')}` : '';
-  const message = `Здравствуйте! Хочу уточнить доступность дома «Отдых в квадрате».\nЗаезд: ${formatDate(checkin.value)}\nОтъезд: ${formatDate(checkout.value)}\nГости: ${adultsText}, ${childrenText}${ageLine}\n\nПодскажите, пожалуйста, свободны ли эти даты и какая будет стоимость?`;
+  const message = `Здравствуйте! Хочу уточнить доступность дома «Отдых в квадрате».\nЗаезд: ${formatDate(checkin.value)}\nОтъезд: ${formatDate(checkout.value)}\nГости: ${adultsText}, ${childrenText}${ageLine}${extrasLine}\n\nПодскажите, пожалуйста, свободны ли эти даты и какая будет стоимость?`;
   $('#whatsappLink').href = `https://wa.me/375295485248?text=${encodeURIComponent(message)}`;
   bookingModal.showModal();
 });

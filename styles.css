@@ -153,3 +153,42 @@ dialog{border:0;color:var(--text);margin:auto}dialog::backdrop{background:oklch(
   .hero-actions { column-gap: 24px; }
   .hero-actions .hero-text-link { gap: 7px; }
 }
+
+.booking-extras {
+  grid-column: 1 / -2;
+  display: flex;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 16px;
+}
+
+.booking-extras label {
+  font-size: 14px;
+}
+
+.booking-extras label span {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.booking-form .booking-extras select {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid oklch(1 0 0 / .34);
+  border-radius: 4px;
+  padding: 0 12px;
+  background: oklch(1 0 0 / .09);
+}
+
+@media (max-width: 760px) {
+  .booking-extras {
+    grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 0;
+  }
+
+  .booking-extras select {
+    flex: none;
+  }
+}
