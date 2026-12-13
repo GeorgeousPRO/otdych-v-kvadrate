@@ -328,3 +328,10 @@ html:has(dialog[open]) { overflow: hidden; }
   .hero-rates { margin-top: 10px; padding-top: 8px; }
   .hero-note, .hero-actions { margin-top: 8px; }
 }
+
+.reviews-top h2 { margin: 0; font: 700 14px/1.5 'Manrope', sans-serif; }
+.review-grid blockquote { display: flex; flex-direction: column; }
+.review-grid footer { margin-top: auto; padding-top: 24px; }
+.more-reviews { margin-top: 40px; border-top: 1px solid var(--line); }
+.more-reviews summary { padding: 18px 0; color: var(--brand); font-weight: 700; }
+.rating-link svg { width: 18px; transform: rotate(-45deg); }
