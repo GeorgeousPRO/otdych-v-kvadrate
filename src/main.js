@@ -34,7 +34,8 @@ $$('a[href="#top"], .hero-actions a[href^="#"]').forEach(link => {
     const target = $(link.hash);
     if (!target) return;
     event.preventDefault();
-    smoothScrollTo(target, link.hash);
+    if (reducedMotion.matches) target.scrollIntoView({ behavior: 'instant' });
+    else smoothScrollTo(target, link.hash);
     try { history.pushState(null, '', link.hash); } catch { /* Scrolling also works in restricted preview frames. */ }
   });
 });
@@ -74,69 +75,19 @@ document.addEventListener('keydown', event => {
 });
 window.addEventListener('resize', () => { if (window.innerWidth > 1100 && !mobileNav.hidden) closeMenu(); });
 
-// Keep the mobile floating CTA out of the hero, where the primary CTA is already visible
+// Keep the floating shortcut away from the booking controls and the footer.
 const mobileBook = $('.mobile-book');
-const hero = $('.hero');
+const bookingStrip = $('#booking');
 if ('IntersectionObserver' in window) {
-  const heroObserver = new IntersectionObserver(([entry]) => {
-    mobileBook.classList.toggle('is-visible', !entry.isIntersecting);
-  }, { threshold: 0.08 });
-  heroObserver.observe(hero);
-} else {
-  mobileBook.classList.add('is-visible');
-}
-
-// Full-screen photographic slider
-const slides = $$('.hero-slide');
-const bars = $$('#sliderBars button');
-const captions = ['Ваш дом на время отдыха', 'Беседка для долгих разговоров', 'Купель под открытым небом'];
-let slideIndex = 0;
-let sliderPaused = reducedMotion.matches;
-let sliderTimer;
-function restartProgress(bar) {
-  bar.classList.remove('active');
-  void bar.offsetWidth;
-  bar.classList.add('active');
-  bar.classList.toggle('paused', sliderPaused);
-}
-function showSlide(index, userInitiated = false) {
-  slideIndex = (index + slides.length) % slides.length;
-  slides.forEach((slide, i) => slide.classList.toggle('active', i === slideIndex));
-  bars.forEach((bar, i) => {
-    bar.classList.remove('active', 'paused');
-    bar.setAttribute('aria-current', i === slideIndex ? 'true' : 'false');
+  const observer = new IntersectionObserver(() => {
+    mobileBook.classList.toggle('is-visible',
+      bookingStrip.getBoundingClientRect().bottom <= 0 &&
+      $('.final-cta').getBoundingClientRect().top >= window.innerHeight);
   });
-  restartProgress(bars[slideIndex]);
-  $('#slideNumber').textContent = String(slideIndex + 1).padStart(2, '0');
-  $('#slideCaption').textContent = captions[slideIndex];
-  clearTimeout(sliderTimer);
-  if (!sliderPaused) sliderTimer = setTimeout(() => showSlide(slideIndex + 1), 6000);
-  if (userInitiated) bars[slideIndex].focus();
+  [bookingStrip, $('.final-cta'), $('.site-footer')].forEach(section => observer.observe(section));
 }
-bars.forEach((bar, i) => bar.addEventListener('click', () => showSlide(i, true)));
-const pauseButton = $('#sliderPause');
-function updatePauseButton() {
-  pauseButton.setAttribute('aria-label', sliderPaused ? 'Запустить слайд-шоу' : 'Приостановить слайд-шоу');
-  $('use', pauseButton).setAttribute('href', sliderPaused ? '#i-play' : '#i-pause');
-}
-pauseButton.addEventListener('click', () => {
-  sliderPaused = !sliderPaused;
-  updatePauseButton();
-  showSlide(slideIndex);
-});
-document.addEventListener('visibilitychange', () => {
-  clearTimeout(sliderTimer);
-  if (!document.hidden && !sliderPaused) showSlide(slideIndex);
-});
-reducedMotion.addEventListener('change', event => {
-  sliderPaused = event.matches;
-  updatePauseButton();
-  showSlide(slideIndex);
-});
-updatePauseButton();
-showSlide(0);
 
-// Booking request: validation and a real prefilled WhatsApp handoff
+// Booking request and messenger drafts
 const bookingForm = $('#bookingForm');
 const checkin = $('#checkin');
 const checkout = $('#checkout');
@@ -243,17 +194,50 @@ checkin.addEventListener('change', () => {
   checkinPicker.altInput.setCustomValidity('');
   checkoutPicker.altInput.setCustomValidity('');
   if (!checkin.value) return;
-  const nextDay = new Date(`${checkin.value}T12:00:00`);
+  const nextDay = new Date(`${checkin.value}T00:00:00`);
   nextDay.setDate(nextDay.getDate() + 1);
   checkout.min = toLocalISO(nextDay);
   checkoutPicker.set('minDate', nextDay);
-  if (checkout.value && checkout.value <= checkin.value) checkoutPicker.setDate(nextDay, true);
 });
 checkout.addEventListener('change', () => {
   clearDateError();
   checkout.setCustomValidity('');
   checkoutPicker.altInput.setCustomValidity('');
 });
+
+const extrasSelect = $('#bookingExtras');
+const estimate = $('#estimate');
+const currency = new Intl.NumberFormat('ru-BY', { maximumFractionDigits: 2 });
+
+function updateEstimate() {
+  estimate.hidden = true;
+  if (!checkin.value || !checkout.value || checkout.value <= checkin.value) return;
+
+  // ISO calendar dates in UTC avoid daylight-saving shifts. Departure is not charged.
+  const start = new Date(checkin.value);
+  const nights = (Date.parse(checkout.value) - start.getTime()) / 86400000;
+  let weekend = Math.floor(nights / 7) * 3;
+  for (let offset = 0; offset < nights % 7; offset++) {
+    const day = (start.getUTCDay() + offset) % 7;
+    if (day === 0 || day >= 5) weekend++;
+  }
+  const weekdays = nights - weekend;
+  const rent = weekdays * 230 + weekend * 280;
+  const extra = Number(extrasSelect.selectedOptions[0].dataset.price || 0);
+  const total = rent * (nights >= 2 ? 0.85 : 1) + extra;
+  const detail = [
+    weekdays && weekdays + ' × 230 BYN',
+    weekend && weekend + ' × 280 BYN',
+    nights >= 2 && '−15% на дом',
+    extra && extrasSelect.value + ' (1 раз) +' + extra + ' BYN'
+  ].filter(Boolean);
+  const duration = nights + ' ' + plural(nights, ['ночь', 'ночи', 'ночей']);
+  $('#estimateTotal').textContent = duration + ' · ориентировочно от ' + currency.format(total) + ' BYN';
+  $('#estimateDetails').textContent = detail.join(' · ');
+  estimate.hidden = false;
+}
+[checkin, checkout, extrasSelect].forEach(field => field.addEventListener('change', updateEstimate));
+updateEstimate();
 
 function validateDatePickers() {
   clearDateError();
@@ -313,7 +297,7 @@ bookingForm.addEventListener('submit', event => {
     children.reportValidity();
     return;
   }
-  const formatDate = value => new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${value}T12:00:00`));
+  const formatDate = value => new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${value}T00:00:00`));
   const adultsCount = Number(adults.value);
   const childrenCount = Number(children.value);
   const ages = $$('.child-age select', childrenAgesFields).map(select => formatAge(select.value));
@@ -321,9 +305,10 @@ bookingForm.addEventListener('submit', event => {
   const childrenText = childrenCount ? `${childrenCount} ${plural(childrenCount, ['ребёнок', 'ребёнка', 'детей'])}` : 'без детей';
   const guestSummary = `${adultsText}, ${childrenText}${ages.length ? ` (${ages.join(', ')})` : ''}`;
   const datesSummary = `${formatDate(checkin.value)} — ${formatDate(checkout.value)}`;
-  const extras = $('#bookingExtras').value;
+  const extras = extrasSelect.value;
   const extrasLine = extras ? `\nДополнительно: ${extras}` : '';
-  $('#modalSummary').textContent = `${datesSummary}\n${guestSummary}${extrasLine}`;
+  const priceLine = estimate.hidden ? '' : '\n' + $('#estimateTotal').textContent;
+  $('#modalSummary').textContent = `${datesSummary}\n${guestSummary}${extrasLine}${priceLine}`;
   const ageLine = ages.length ? `\nВозраст детей: ${ages.join(', ')}` : '';
   const message = `Здравствуйте! Хочу уточнить доступность дома «Отдых в квадрате».\nЗаезд: ${formatDate(checkin.value)}\nОтъезд: ${formatDate(checkout.value)}\nГости: ${adultsText}, ${childrenText}${ageLine}${extrasLine}\n\nПодскажите, пожалуйста, свободны ли эти даты и какая будет стоимость?`;
   const encodedMessage = encodeURIComponent(message);
@@ -357,14 +342,16 @@ bookingModal.addEventListener('click', event => {
 
 // Gallery lightbox
 const galleryData = [
-  { src: './assets/house-summer.webp', alt: 'Летний фасад гостевого дома с гирляндами', caption: 'Дом · летний фасад и входная терраса' },
   { src: './assets/living-sofa.webp', alt: 'Светлая гостиная с диваном и лестницей', caption: 'Гостиная · общее пространство для отдыха' },
+  { src: './assets/house-summer.webp', alt: 'Летний фасад гостевого дома с гирляндами', caption: 'Дом · летний фасад и входная терраса' },
   { src: './assets/bedroom.webp', alt: 'Спальня с большой кроватью и светлым текстилем', caption: 'Спальня · спокойный светлый интерьер' },
   { src: './assets/kitchen.webp', alt: 'Светлая кухня с техникой и обеденным столом', caption: 'Кухня · техника, посуда и обеденная зона' },
   { src: './assets/bathroom.webp', alt: 'Ванная комната с зеркалом с подсветкой', caption: 'Ванная · зеркало с подсветкой и современная сантехника' },
   { src: './assets/sauna.webp', alt: 'Деревянная баня-бочка на зелёной территории', caption: 'Баня-бочка · 150 BYN без ограничения по времени' },
   { src: './assets/hot-tub.webp', alt: 'Подогреваемая купель рядом с гостевым домом', caption: 'Купель · 150 BYN без ограничения по времени' },
-  { src: './assets/exterior-fire.webp', alt: 'Летняя территория с шезлонгом и костровой чашей', caption: 'Территория · летний отдых и костровая зона' }
+  { src: './assets/exterior-fire.webp', alt: 'Летняя территория с шезлонгом и костровой чашей', caption: 'Территория · летний отдых и костровая зона' },
+  { src: './assets/gazebo.webp', alt: 'Открытая беседка с деревянным столом', caption: 'Беседка для ужинов на свежем воздухе' },
+  { src: './assets/gazebo-house.webp', alt: 'Вид на дом из беседки', caption: 'Вид из беседки на дом' }
 ];
 const lightbox = $('#lightbox');
 let galleryIndex = 0;
@@ -373,7 +360,7 @@ function renderLightbox(index) {
   const item = galleryData[galleryIndex];
   $('#lightboxImage').src = item.src;
   $('#lightboxImage').alt = item.alt;
-  $('#lightboxCaption').textContent = `${String(galleryIndex + 1).padStart(2, '0')} / 08 · ${item.caption}`;
+  $('#lightboxCaption').textContent = `${String(galleryIndex + 1).padStart(2, '0')} / ${galleryData.length} · ${item.caption}`;
 }
 $$('[data-gallery]').forEach(button => button.addEventListener('click', () => {
   renderLightbox(Number(button.dataset.gallery));
@@ -382,6 +369,17 @@ $$('[data-gallery]').forEach(button => button.addEventListener('click', () => {
 $('.lightbox-close').addEventListener('click', () => lightbox.close());
 $('.lightbox-prev').addEventListener('click', () => renderLightbox(galleryIndex - 1));
 $('.lightbox-next').addEventListener('click', () => renderLightbox(galleryIndex + 1));
+let swipeStart;
+lightbox.addEventListener('touchstart', event => {
+  swipeStart = event.touches.length === 1 ? event.touches[0] : null;
+}, { passive: true });
+lightbox.addEventListener('touchend', event => {
+  if (!swipeStart || window.visualViewport?.scale > 1) return;
+  const dx = event.changedTouches[0].clientX - swipeStart.clientX;
+  const dy = event.changedTouches[0].clientY - swipeStart.clientY;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) renderLightbox(galleryIndex + (dx < 0 ? 1 : -1));
+  swipeStart = null;
+});
 lightbox.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft') renderLightbox(galleryIndex - 1);
   if (event.key === 'ArrowRight') renderLightbox(galleryIndex + 1);
