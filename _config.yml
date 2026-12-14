@@ -1,0 +1,11 @@
+# Exclude development files if Pages builds directly from a branch.
+exclude:
+  - tests
+  - scripts
+  - node_modules
+  - package.json
+  - package-lock.json
+  - playwright.config.js
+  - TESTING.md
+  - test-results
+  - playwright-report

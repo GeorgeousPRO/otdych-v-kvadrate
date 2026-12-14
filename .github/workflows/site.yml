@@ -27,9 +27,29 @@ jobs:
         with:
           path: .site/otdych-v-kvadrate
 
-  deploy:
+  source:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      pages: read
+    outputs:
+      mode: ${{ steps.pages.outputs.mode }}
+    steps:
+      - name: Check the publishing source before deploying
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          if [ "$mode" != workflow ]; then
+            echo "::warning::Pages still publishes from a branch. Choose GitHub Actions in Settings > Pages > Source to require tests."
+          fi
+
+  deploy:
+    if: needs.source.outputs.mode == 'workflow'
+    needs: [test, source]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

@@ -16,3 +16,5 @@ npm test
 - `npm run build` заново создаёт каталог `.site/otdych-v-kvadrate`. При добавлении новых файлов в корень сайта включите их в `scripts/build.js`.
 
 В GitHub Actions сценарий Site checks and Pages запускает тесты для push и pull request. Для публикации нужен источник GitHub Actions в Settings → Pages. Только успешная проверка текущего коммита main допускает публикацию собранной папки. Задание Public links выполняется отдельно по понедельникам и вручную. Недоступность сторонних сервисов не блокирует обновление сайта.
+
+Если в Pages выбран режим Deploy from a branch, GitHub публикует файлы независимо от проверок. В этом случае шаг source оставит предупреждение и deploy пропустит повторную публикацию. После переключения источника на GitHub Actions запустите Site checks and Pages через Run workflow для main или отправьте следующий коммит в main.
