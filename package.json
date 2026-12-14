@@ -1,0 +1,15 @@
+{
+  "name": "otdych-v-kvadrate",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test:unit": "node --test --test-isolation=none tests/booking.test.js",
+    "test:e2e": "npm run build && playwright test",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:links": "node scripts/external-links.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="./vendor/flatpickr.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Prata&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=9">
+  <link rel="stylesheet" href="./styles.css?v=10">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"GuestHouse","name":"Отдых в квадрате","url":"https://georgeouspro.github.io/otdych-v-kvadrate/","description":"Аренда гостевого дома в Прокшеничах, в 12 км от Могилёва. Двухэтажный дом до 8 гостей с баней, купелью и зоной барбекю.","telephone":"+375295485248","address":{"@type":"PostalAddress","addressLocality":"Прокшеничи","addressRegion":"Могилёвская область","streetAddress":"ул. Центральная, 5А","addressCountry":"BY"},"geo":{"@type":"GeoCoordinates","latitude":53.941320,"longitude":30.132603},"image":["https://georgeouspro.github.io/otdych-v-kvadrate/assets/exterior-fire.webp","https://georgeouspro.github.io/otdych-v-kvadrate/assets/living-sofa.webp","https://georgeouspro.github.io/otdych-v-kvadrate/assets/hot-tub.webp"],"occupancy":{"@type":"QuantitativeValue","maxValue":8},"petsAllowed":true,"priceRange":"от 230 BYN за сутки","checkinTime":"15:00","checkoutTime":"12:00","amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Баня","value":true},{"@type":"LocationFeatureSpecification","name":"Подогреваемая купель","value":true},{"@type":"LocationFeatureSpecification","name":"Wi-Fi","value":true},{"@type":"LocationFeatureSpecification","name":"Кухня","value":true},{"@type":"LocationFeatureSpecification","name":"Барбекю","value":true}],"sameAs":["https://www.instagram.com/otdych_v_kvadrate/","https://yandex.com/maps/org/rest_squared/139732959574/"]}</script>
 </head>
 <body id="top">
@@ -102,9 +102,9 @@
           <label for="bookingExtras">Баня и купель <span>(по желанию)</span></label>
           <select id="bookingExtras" name="extras">
             <option value="">Без дополнительных услуг</option>
-            <option value="Баня" data-price="150">Баня — 150 BYN</option>
-            <option value="Купель" data-price="150">Купель — 150 BYN</option>
-            <option value="Баня и купель" data-price="250">Баня и купель — 250 BYN</option>
+            <option value="Баня">Баня — 150 BYN</option>
+            <option value="Купель">Купель — 150 BYN</option>
+            <option value="Баня и купель">Баня и купель — 250 BYN</option>
           </select>
         </div>
         <output class="estimate" id="estimate" for="checkin checkout bookingExtras" aria-live="polite" hidden>
@@ -275,6 +275,6 @@
   <dialog class="lightbox" id="lightbox" aria-label="Просмотр фотографии"><button class="lightbox-close" type="button" aria-label="Закрыть галерею"><svg><use href="#i-close"/></svg></button><button class="lightbox-prev" type="button" aria-label="Предыдущее фото"><svg><use href="#i-chevron"/></svg></button><img id="lightboxImage" src="./assets/living-sofa.webp" alt=""><button class="lightbox-next" type="button" aria-label="Следующее фото"><svg><use href="#i-chevron"/></svg></button><p id="lightboxCaption" aria-live="polite"></p></dialog>
   <script src="./vendor/flatpickr.min.js"></script>
   <script src="./vendor/flatpickr-ru.js"></script>
-  <script type="module" src="./src/main.js?v=8"></script>
+  <script type="module" src="./src/main.js?v=9"></script>
 </body>
 </html>

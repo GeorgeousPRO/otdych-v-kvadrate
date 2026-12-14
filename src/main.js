@@ -1,3 +1,5 @@
+import { estimateStay, formatAge, plural, rates, validGuestCount } from './booking.js?v=1';
+
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -101,19 +103,9 @@ const dateError = $('#dateError');
 childrenAgesFields.setAttribute('aria-live', 'polite');
 children.setAttribute('aria-describedby', 'guestError');
 
-const plural = (number, forms) => {
-  const mod100 = number % 100;
-  const mod10 = number % 10;
-  if (mod100 >= 11 && mod100 <= 14) return forms[2];
-  if (mod10 === 1) return forms[0];
-  if (mod10 >= 2 && mod10 <= 4) return forms[1];
-  return forms[2];
-};
-const formatAge = age => Number(age) === 0 ? 'до 1 года' : `${age} ${plural(Number(age), ['год', 'года', 'лет'])}`;
-
 function validateGuestTotal() {
-  const total = Number(adults.value) + Number(children.value);
-  const message = total > 8 ? 'В доме можно разместить не более 8 гостей, включая детей.' : '';
+  const valid = validGuestCount(Number(adults.value), Number(children.value));
+  const message = !valid ? 'В доме можно разместить не более 8 гостей, включая детей.' : '';
   guestError.textContent = message;
   children.setCustomValidity(message);
   return !message;
@@ -211,24 +203,13 @@ const currency = new Intl.NumberFormat('ru-BY', { maximumFractionDigits: 2 });
 
 function updateEstimate() {
   estimate.hidden = true;
-  if (!checkin.value || !checkout.value || checkout.value <= checkin.value) return;
-
-  // ISO calendar dates in UTC avoid daylight-saving shifts. Departure is not charged.
-  const start = new Date(checkin.value);
-  const nights = (Date.parse(checkout.value) - start.getTime()) / 86400000;
-  let weekend = Math.floor(nights / 7) * 3;
-  for (let offset = 0; offset < nights % 7; offset++) {
-    const day = (start.getUTCDay() + offset) % 7;
-    if (day === 0 || day >= 5) weekend++;
-  }
-  const weekdays = nights - weekend;
-  const rent = weekdays * 230 + weekend * 280;
-  const extra = Number(extrasSelect.selectedOptions[0].dataset.price || 0);
-  const total = rent * (nights >= 2 ? 0.85 : 1) + extra;
+  const stay = estimateStay(checkin.value, checkout.value, extrasSelect.value);
+  if (!stay) return;
+  const { nights, weekdays, weekend, discount, extra, total } = stay;
   const detail = [
-    weekdays && weekdays + ' × 230 BYN',
-    weekend && weekend + ' × 280 BYN',
-    nights >= 2 && '−15% на дом',
+    weekdays && `${weekdays} × ${rates.weekday} BYN`,
+    weekend && `${weekend} × ${rates.weekend} BYN`,
+    discount && `−${discount}% на дом`,
     extra && extrasSelect.value + ' (1 раз) +' + extra + ' BYN'
   ].filter(Boolean);
   const duration = nights + ' ' + plural(nights, ['ночь', 'ночи', 'ночей']);
