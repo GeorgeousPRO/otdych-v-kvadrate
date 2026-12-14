@@ -14,7 +14,12 @@ await Promise.all([...urls].map(async url => {
       '--proto', '=https', '--output', '/dev/null', '--write-out', '%{http_code}', url
     ]);
     console.log(stdout, url);
-    if (Number(stdout) >= 400) process.exitCode = 1;
+    if (stdout === '429') {
+      // Do not retry or classify rate limiting as evidence of a broken URL.
+      console.warn('::warning::HTTP 429, link check inconclusive: ' + url);
+    } else if (Number(stdout) >= 400) {
+      process.exitCode = 1;
+    }
   } catch (err) {
     console.error(url, err.message);
     process.exitCode = 1;
